@@ -16,15 +16,17 @@
         Securely transfer files between your devices
     </p>
 
-    <form>
-        <input type="file">
+    <form action="/upload" method="POST" enctype="multipart/form-data">
 
-        <br><br>
+    <input type="file" name="file">
 
-        <button type="submit">
-            Upload
-        </button>
-    </form>
+    <br><br>
+
+    <button type="submit">
+        Upload
+    </button>
+
+</form>
 
 </div>
 
