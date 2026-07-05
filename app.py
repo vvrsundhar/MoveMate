@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, send_from_directory
 import os
 import secrets
 
@@ -47,7 +47,13 @@ def download(file_id):
     if file_id not in file_links:
         return "File not found."
 
-    return f"You requested {file_links[file_id]}"
+    filename = file_links[file_id]
+
+    return send_from_directory(
+        app.config["UPLOAD_FOLDER"],
+        filename,
+        as_attachment=True
+    )
 
 if __name__ == "__main__":
     app.run(debug=True)
