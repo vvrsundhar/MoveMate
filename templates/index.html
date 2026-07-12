@@ -1,34 +1,108 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MoveMate</title>
+
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
 </head>
+
 <body>
 
-<div class="container">
+    <div class="container">
 
-    <h1>📁 MoveMate</h1>
+        <!-- Logo -->
+        <img src="{{ url_for('static', filename='images/logo.png') }}"
+             class="main-logo"
+             alt="MoveMate Logo">
 
-    <p class="subtitle">
-        Securely transfer files between your devices
-    </p>
+        <!-- Heading -->
+        <h1>Move<span>Mate</span></h1>
 
-    <form action="/upload" method="POST" enctype="multipart/form-data">
+        <p class="subtitle">
+            Fast, secure file sharing made simple.
+        </p>
 
-    <input type="file" name="file">
+        <!-- Upload Form -->
+        <form action="/upload"
+              method="POST"
+              enctype="multipart/form-data">
 
-    <br><br>
+            <!-- Clickable Upload Area -->
+            <label for="fileInput" class="upload-box">
 
-    <button type="submit">
-        Upload
-    </button>
+                <h2>Choose a file or Drag & Drop</h2>
 
-</form>
+                <p>Supports all file types</p>
 
-</div>
+                <span>Click anywhere inside this box</span>
+
+            </label>
+
+            <!-- Hidden Input -->
+            <input
+                type="file"
+                id="fileInput"
+                name="file"
+                required>
+
+            <!-- Upload Button -->
+            <button type="submit">
+                Upload File
+            </button>
+
+        </form>
+
+        <!-- Features -->
+
+        <div class="features">
+
+            <div class="feature-card">
+
+                <h3>Secure Links</h3>
+
+                <p>
+                    Every uploaded file gets a unique secure link.
+                </p>
+
+            </div>
+
+            <div class="feature-card">
+
+                <h3>Instant Transfer</h3>
+
+                <p>
+                    Share files between your devices within seconds.
+                </p>
+
+            </div>
+
+            <div class="feature-card">
+
+                <h3>SQLite Storage</h3>
+
+                <p>
+                    Metadata is safely stored using SQLite.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer>
+
+        © 2026 MoveMate • Built using Flask
+
+    </footer>
 
 </body>
+
 </html>
