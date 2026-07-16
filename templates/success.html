@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Upload Successful</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <img src="{{ url_for('static', filename='images/logo.png') }}"
+         class="main-logo"
+         alt="MoveMate Logo">
+
+    <h1>Upload Successful 🎉</h1>
+
+    <p class="subtitle">
+        Your files are ready to share.
+    </p>
+
+    <div class="success-card">
+
+        <h2>Uploaded Files</h2>
+
+        {% for file in uploaded_files %}
+
+        <div class="file-card">
+
+            <h3>{{ file.filename }}</h3>
+
+            <p>{{ file.size }} MB</p>
+
+            <input
+                type="text"
+                id="link{{ loop.index }}"
+                value="{{ file.link }}"
+                readonly>
+
+            <button
+                type="button"
+                onclick="copyLink('link{{ loop.index }}')">
+
+                Copy Link
+
+            </button>
+
+            <br><br>
+
+            <a href="{{ file.link }}">
+
+                Test Download
+
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+        <br>
+
+        <a href="/">
+
+            Upload More Files
+
+        </a>
+
+    </div>
+
+</div>
+
+<footer>
+
+    © 2026 MoveMate • Built using Flask
+
+</footer>
+
+<script>
+
+function copyLink(id){
+
+    const input = document.getElementById(id);
+
+    input.select();
+
+    navigator.clipboard.writeText(input.value);
+
+    alert("Link copied!");
+
+}
+
+</script>
+
+</body>
+
+</html>
